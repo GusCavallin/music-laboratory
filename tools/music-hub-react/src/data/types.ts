@@ -27,6 +27,8 @@ export interface RawLibrary {
   /** null until tools/emotions/axes.py has been run */
   axes: RawAxes | null;
   built: string;
+  /** when iTunes last saved the library file the data was read from; empty or absent in older and demo data */
+  library_saved?: string;
   version: string;
   /** 1 in the demo data (build_demo_data.py): no files behind the songs, so nothing plays and the stars cannot be changed */
   demo?: number;
@@ -118,6 +120,8 @@ export interface Dataset {
   /** the Feel Axes definition, or null */
   axes: RawAxes | null;
   built: string;
+  /** when iTunes last saved the library file the data was read from; empty or absent in older and demo data */
+  librarySaved: string;
   version: string;
   /** the demo data: no audio, no rating */
   demo: boolean;

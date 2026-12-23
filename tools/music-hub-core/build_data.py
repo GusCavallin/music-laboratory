@@ -151,6 +151,8 @@ def xlsx_rows():
 
 
 def main():
+    # when the music player last saved the library file (taken before reading it): it writes changes with a delay, so the pages show this time
+    saved = datetime.datetime.fromtimestamp(Path(_config().SOURCE_LIBRARY).stat().st_mtime).strftime("%Y-%m-%d %H:%M")
     it, by_id, lib = itunes_rows()
     pls = playlists(lib, by_id)
     have = {(norm(r[1]), norm(r[0])) for r in it}
@@ -169,6 +171,7 @@ def main():
         "archive_cols": ["name", "artist", "album", "category", "volume", "track", "in_itunes", "path"],
         "archive": arch,
         "axes": json.load(open(AXES, encoding="utf-8")) if AXES.exists() else None,
+        "library_saved": saved,
         "built": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "version": VERSION.read_text(encoding="utf-8").strip() if VERSION.exists() else "",   # shown in the About box; empty until the first release
     }

@@ -323,7 +323,7 @@ export function Library({ dataset, reload }: { dataset: Dataset; reload: () => P
       if (!next) return flash("Couldn't reload data.js");
       const d = next.songs.length - before;
       flash(
-        (next.built ? `Data from ${next.built} · ` : "") + (d ? `${d > 0 ? "+" : ""}${d} tracks` : "no new tracks") +
+        (next.librarySaved ? `iTunes saved the library ${next.librarySaved} · ` : next.built ? `Data from ${next.built} · ` : "") + (d ? `${d > 0 ? "+" : ""}${d} tracks` : "no new tracks") +
           (helper.available ? "" : " (not rebuilt: start serve.bat to rebuild from here)"),
       );
     } finally {

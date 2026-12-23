@@ -331,6 +331,16 @@ describe("About, and the back and forward buttons", () => {
     expect(screen.queryByText("Version 0.2.0")).toBeNull();
     expect(screen.getByText("Data built 2026-11-19 10:00")).toBeTruthy();
   });
+  it("Refresh data says when iTunes last saved the library, not only when the data was built", async () => {
+    await open({ ...dataset(), librarySaved: "2026-11-19 09:58" });
+    await userEvent.click(screen.getByRole("button", { name: /Refresh data/ }));
+    expect(screen.getByText(/iTunes saved the library 2026-11-19 09:58 · no new tracks/)).toBeTruthy();
+  });
+  it("Refresh data falls back to the build time when the data does not say when the library was saved", async () => {
+    await open(); // the fixture has no library_saved, like older data and the demo
+    await userEvent.click(screen.getByRole("button", { name: /Refresh data/ }));
+    expect(screen.getByText(/Data from 2026-11-19 10:00 · no new tracks/)).toBeTruthy();
+  });
   it("without the helper the About box falls back to the version in data.js", async () => {
     await open();
     await userEvent.click(screen.getByRole("button", { name: "ⓘ About" }));

@@ -5,6 +5,10 @@ Notable changes to Music Laboratory. The format follows [Keep a Changelog](https
 
 ## Unreleased
 
+### Changed
+
+- Music Hub, both pages: after **Refresh data** the message says when iTunes last saved the library file ("iTunes saved the library 2026-12-23 00:53"), instead of when Music Hub built its data. iTunes writes changes with a delay, so a time older than your change means: wait a moment and refresh again. `data.js` has it as `library_saved`; without it (the demo, or older data) the message shows the build time as before.
+
 ## 0.8.0 - 2026-11-23
 
 Music Hub, both pages, can be opened on an album or a song from a link (`#artist=…&album=…&q=…`). After updating, restart the helper (close the app window and start it again) so the About box shows 0.8.0.

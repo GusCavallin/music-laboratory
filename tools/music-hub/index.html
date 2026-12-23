@@ -327,7 +327,7 @@ function reloadData(){
  const before=D.itunes.length,btn=$("refresh"),sc=document.createElement("script"),done=()=>{btn.disabled=false;btn.textContent="⟳ Refresh data";sc.remove()};
  sc.src="data.js?"+Date.now();
  sc.onload=()=>{const mn=document.querySelector("main"),st=mn.scrollTop,sh=shown;build();buildCube();fillFilters();run(true);shown=sh;render();mn.scrollTop=st;mark();
-  const d=D.itunes.length-before;$("rmsg").textContent=(LIB.built?"Data from "+LIB.built+" · ":"")+(d?(d>0?"+":"")+d+" tracks":"no new tracks")+(served?"":" (not rebuilt: open via serve.bat to rebuild from here)");
+  const d=D.itunes.length-before;$("rmsg").textContent=(LIB.library_saved?"iTunes saved the library "+LIB.library_saved+" · ":LIB.built?"Data from "+LIB.built+" · ":"")+(d?(d>0?"+":"")+d+" tracks":"no new tracks")+(served?"":" (not rebuilt: open via serve.bat to rebuild from here)");
   done()};
  sc.onerror=()=>{$("rmsg").textContent="Couldn't reload data.js";done()};
  document.head.appendChild(sc)}

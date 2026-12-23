@@ -99,6 +99,7 @@ export function buildDataset(raw: RawLibrary): Dataset {
     feelStats: computeFeelStats(songs),
     axes: raw.axes ?? null,
     built: raw.built ?? "",
+    librarySaved: raw.library_saved ?? "",
     version: raw.version ?? "",
     demo: !!raw.demo,
   };

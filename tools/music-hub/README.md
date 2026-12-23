@@ -231,7 +231,7 @@ width that keeps the Raw Feel controls beside the sliders. The size is kept by t
 | Symptom | Likely cause and fix |
 |---|---|
 | A new feature doesn't show | The page is the old one. Close the app window, run `serve.bat` again, click **Refresh data**. |
-| I rated or added songs in iTunes and Music Hub doesn't show it | iTunes can take up to a minute to rewrite its library file. Wait, then click **Refresh data**. |
+| I rated or added songs in iTunes and Music Hub doesn't show it | iTunes can take up to a minute to rewrite its library file. Wait, then click **Refresh data**. The message says when iTunes last saved it ("iTunes saved the library ..."): if that is before your change, wait a moment and refresh again. |
 | Clicking a star says it can't reach iTunes | The helper must be running (not just `index.html`) and the desktop iTunes installed; a message at the top right gives the reason. |
 | A song won't play | It may be a protected 🔒 purchase, or the file moved. Archive (CD) songs can't be played. |
 | The Feel tabs are empty | `tools/emotions/gems.json` is missing or `data.js` is old: click **Refresh data**. |
